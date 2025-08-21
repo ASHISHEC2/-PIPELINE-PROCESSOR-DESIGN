@@ -1,0 +1,25 @@
+ reg clk; 
+    reg reset; 
+    wire [7:0] result; 
+ 
+    // Instantiate the processor 
+    pipelined_processor uut ( 
+        .clk(clk), 
+        .reset(reset), 
+        .result(result) 
+    ); 
+ 
+    // Clock generation 
+    initial begin 
+        clk = 0; 
+        forever #5 clk = ~clk; // 10 ns clock period 
+    end 
+ 
+    // Simulation sequence 
+    initial begin 
+        reset = 1; 
+        #10 reset = 0; // Release reset 
+ 
+        #100 $finish; // End simulation after 100 ns 
+    end 
+endmodule 
